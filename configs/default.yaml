@@ -1,0 +1,35 @@
+# Graviton Default Configuration
+
+ingestion:
+  frame_rate: 2          # Frames per second to extract
+  max_resolution: 1280   # Downscale larger frames
+  audio_sample_rate: 16000
+
+perception:
+  detector:
+    model: "yolov8m.pt"
+    confidence_threshold: 0.4
+    device: "auto"       # auto, cpu, cuda, mps
+
+  ocr:
+    languages: ["en"]
+    gpu: true
+
+  asr:
+    model: "base"        # tiny, base, small, medium, large
+    language: null        # null = auto-detect
+
+  embedder:
+    model: "ViT-B-32"
+    pretrained: "openai"
+
+memory:
+  db_path: "./data/processed/graviton.db"
+  chroma_path: "./data/processed/chroma"
+  collection_name: "graviton_events"
+  top_k: 5              # Default retrieval count
+
+safety:
+  blur_faces_unknown: true
+  max_raw_retention_days: 7
+  require_consent_for_faces: true

@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+
+# Data (raw data stays local, never committed)
+data/raw/
+*.mp4
+*.avi
+*.mov
+*.wav
+*.mp3
+
+# Model weights (download, don't commit)
+*.pt
+*.pth
+*.onnx
+*.bin
+weights/
+
+# Experiment tracking
+wandb/
+mlruns/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# DVC
+/data/*.dvc

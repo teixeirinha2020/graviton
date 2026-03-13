@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "graviton"
+version = "0.1.0"
+description = "Wearable World Model — egocentric AI assistant"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    # Core ML
+    "torch>=2.1",
+    "torchvision>=0.16",
+
+    # Perception
+    "ultralytics>=8.0",       # YOLOv8 object detection
+    "easyocr>=1.7",           # OCR
+    "openai-whisper>=20231117", # Speech-to-text
+    "transformers>=4.35",     # Hugging Face models
+    "open-clip-torch>=2.20",  # CLIP embeddings
+
+    # Memory & Storage
+    "chromadb>=0.4",          # Vector database
+    "numpy>=1.24",
+    "Pillow>=10.0",
+
+    # Video/Audio processing
+    "opencv-python>=4.8",
+    "ffmpeg-python>=0.2",
+
+    # Utilities
+    "pyyaml>=6.0",
+    "rich>=13.0",             # Beautiful terminal output
+    "click>=8.1",             # CLI framework
+    "python-dotenv>=1.0",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.1",              # Fast linter
+    "ipykernel>=6.25",        # Jupyter support
+    "streamlit>=1.28",        # Dashboard prototyping
+]
+tracking = [
+    "wandb>=0.16",            # Experiment tracking
+    "dvc>=3.30",              # Data versioning
+]
+faces = [
+    "insightface>=0.7",       # Face recognition (Phase 1)
+    "onnxruntime>=1.16",
+]
+
+[project.scripts]
+graviton-ingest = "graviton.cli:ingest"
+graviton-query = "graviton.cli:query"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
