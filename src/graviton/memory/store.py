@@ -108,7 +108,7 @@ class EventStore:
         params.append(limit)
 
         rows = self.conn.execute(query, params).fetchall()
-        return [Event(**dict(row)) for row in rows]
+        return [Event(**{k: v for k, v in dict(row).items() if k != "created_at"}) for row in rows]
 
     def get_summary(self) -> dict:
         """Get a summary of stored events."""

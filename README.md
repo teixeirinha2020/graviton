@@ -16,7 +16,7 @@ A CLI tool that processes egocentric video through pretrained models (detection,
 
 ```bash
 # Clone and setup
-git clone https://github.com/YOUR_USERNAME/graviton.git
+git clone https://github.com/teixeirinha2020/graviton.git
 cd graviton
 python -m venv .venv
 source .venv/bin/activate  # or .venv\Scripts\activate on Windows
