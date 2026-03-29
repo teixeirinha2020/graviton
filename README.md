@@ -83,6 +83,4 @@ The system is a layered stack:
 - [ ] **Phase 4:** Assistant planner + tool use (Weeks 23–30)
 - [ ] **Phase 5:** Product v1 + team (Weeks 31–40+)
 
-## License
 
-MIT
